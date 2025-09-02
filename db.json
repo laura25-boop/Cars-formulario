@@ -1,22 +1,28 @@
 {
   "tarjetas": [
     {
-      "id": 1,
-      "imagen": "https://picsum.photos/400/300?random=1",
-      "titulo": "Paisaje Natural",
-      "descripcion": "Hermoso paisaje natural al atardecer"
+      "id": "e5a7",
+      "titulo": "Medellin",
+      "descripcion": "Pueblito Paisa",
+      "imagen": "https://estaticos.elcolombiano.com/binrepository/893x565/57c0/780d565/none/11101/XKEB/documentation-fotos-1-13717159-6ed56232effbbe3127a19d67b2f920b4_43070691_20230817105411.jpg"
     },
     {
-      "id": 2,
-      "imagen": "https://picsum.photos/400/300?random=2",
-      "titulo": "Montañas",
-      "descripcion": "Majestuosas montañas bajo un cielo despejado"
+      "id": "2b6d",
+      "titulo": "Quimbaya",
+      "descripcion": "Eje Cafetero",
+      "imagen": "https://tse4.mm.bing.net/th/id/OIP.QFugEvh_zjoF5AHH_zzuSQHaEK?rs=1&pid=ImgDetMain&o=7&rm=3"
     },
     {
-      "id": 3,
-      "imagen": "https://picsum.photos/400/300?random=3",
-      "titulo": "Card 3",
-      "descripcion": "Relajante vista de una playa tropical"
+      "id": "4e7d",
+      "titulo": "Bogotá",
+      "descripcion": "Capital de Colombia ",
+      "imagen": "https://tse2.mm.bing.net/th/id/OIP.UfTig9XSKwB_34y6-JGx0AHaE8?rs=1&pid=ImgDetMain&o=7&rm=3"
+    },
+    {
+      "id": "ccf4",
+      "titulo": "El Cairo ",
+      "descripcion": "Paisaje Cultural Cafetero",
+      "imagen": "https://tse4.mm.bing.net/th/id/OIP.mfkU4zYT1TRMbIzDh-su9QHaEk?rs=1&pid=ImgDetMain&o=7&rm=3"
     }
   ]
 }
