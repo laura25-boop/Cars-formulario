@@ -2,7 +2,6 @@ export default function Card({imagen, titulo, descripcion, onClick}) {
 
 
 
-
     return (
 
         <div className="bg-white rounded-lg shadow-md overflow-hidden cursor-pointer transition-transform transform duration-300 ease-in-out hover:scale-105 hover:shadow-lg" onClick={onClick}>

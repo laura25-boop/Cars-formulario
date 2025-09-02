@@ -7,7 +7,7 @@ export default function App() {
   const [popupData, setPopupData] = useState(null)
   const [titulo, setTitulo] = useState('')
   const [descripcion, setDescripcion] = useState('')
-  const [imagen, setImagen] = useState('')
+  const [imagenUrl, setImagenUrl] = useState('')
   const [publicando, setPublicando] = useState(false)
 
   useEffect(() => {
@@ -20,19 +20,19 @@ export default function App() {
   // Publicar nueva tarjeta
   const handlePublicar = (e) => {
     e.preventDefault()
-    if (!titulo || !descripcion || !imagen) return
+    if (!titulo || !descripcion || !imagenUrl) return
     setPublicando(true)
     axios
       .post('http://localhost:3003/tarjetas', {
         titulo,
         descripcion,
-        imagen,
+        imagen: imagenUrl
       })
       .then((res) => {
         setTarjetas([...tarjetas, res.data])
         setTitulo('')
         setDescripcion('')
-        setImagen('')
+        setImagenUrl('')
       })
       .finally(() => setPublicando(false))
   }
@@ -48,35 +48,35 @@ export default function App() {
   return (
     <div className="relative">
       <div className="max-w-4xl mx-auto py-10">
-        <h1 className="text-5xl font-bold mb-6 text-center">Galería de Imágenes</h1>
+        <h1 className="text-5xl font-bold mb-6 text-center text-blue-900">Galería de Imágenes</h1>
         {/* Formulario */}
-        <form onSubmit={handlePublicar} className="mb-8 flex flex-col gap-4 bg-pink-300 p-4 rounded shadow">
+        <form onSubmit={handlePublicar} className="mb-8 flex flex-col gap-4 bg-blue-200 p-4 rounded shadow">
           <input
             type="text"
             placeholder="Título"
             value={titulo}
             onChange={(e) => setTitulo(e.target.value)}
-            className="p-5 border rounded"
+            className="p-5 border rounded border-blue-400"
             required
           />
           <textarea
             placeholder="Descripción"
             value={descripcion}
             onChange={(e) => setDescripcion(e.target.value)}
-            className="p-5 border rounded"
+            className="p-5 border rounded border-blue-400"
             required
           />
           <input
             type="url"
             placeholder="URL de la imagen"
-            value={imagen}
-            onChange={(e) => setImagen(e.target.value)}
-            className="p-5 border "
+            value={imagenUrl}
+            onChange={(e) => setImagenUrl(e.target.value)}
+            className="p-5 border rounded border-blue-400"
             required
           />
           <button
             type="submit"
-            className="bg-purple-600 text-white px-4 py-5 rounded hover:bg-purple-900"
+            className="bg-blue-600 text-white px-4 py-5 rounded hover:bg-blue-900"
             disabled={publicando}
           >
             {publicando ? "Publicando..." : "Publicar"}
@@ -92,7 +92,7 @@ export default function App() {
               />
               <button
                 onClick={() => handleEliminar(tarjeta.id)}
-                className="absolute top-2 right-2 bg-purple-600 text-white px-2 py-1 rounded hover:bg-purple-900"
+                className="absolute top-2 right-2 bg-blue-600 text-white px-2 py-1 rounded hover:bg-blue-900"
               >
                 Eliminar
               </button>
@@ -102,24 +102,24 @@ export default function App() {
       </div>
 
       {popupData && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50">
-          <div className="bg-white rounded-lg p-6 max-w-md relative mx-auto transition-all duration-300 transform scale-100 opacity-100 animate-fade-in">
-            <h2 className="text-xl font-bold mb-4">{popupData.titulo}</h2>
+        <div className="fixed inset-0 bg-blue-900/50 backdrop-blur-sm flex items-center justify-center z-50">
+          <div className="bg-white rounded-lg p-6 max-w-md relative mx-auto transition-all duration-300 transform scale-100 opacity-100 animate-fade-in border-2 border-blue-600">
+            <h2 className="text-xl font-bold mb-4 text-blue-900">{popupData.titulo}</h2>
             <img
               src={popupData.imagen}
               alt={popupData.titulo}
-              className="w-full h-48 object-cover mb-4"
+              className="w-full h-48 object-cover mb-4 border border-blue-400"
             />
-            <p className="text-gray-600">{popupData.descripcion}</p>
+            <p className="text-blue-700">{popupData.descripcion}</p>
             <button
-              className="absolute top-2 right-3 text-gray-500 font-bold hover:text-black"
+              className="absolute top-2 right-3 text-blue-600 font-bold hover:text-blue-900"
               onClick={() => setPopupData(null)}
             >
               &times;
             </button>
             <button
               onClick={() => handleEliminar(popupData.id)}
-              className="mt-4 bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-900"
+              className="mt-4 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-900"
             >
               Eliminar tarjeta
             </button>
